@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industrial IoT Production Failure Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+:root { --primary: #0f172a; --secondary: #e11d48; --accent: #10b981; --background: #f8fafc; --surface: #ffffff; --text: #334155; --text-light: #64748b; --border: #e2e8f0; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--background); color: var(--text); line-height: 1.6; margin: 0; padding: 0; }
+.navbar { background-color: var(--primary); color: white; padding: 1.2rem 2rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+.navbar-brand { font-weight: 700; font-size: 1.25rem; }
+.badge { background-color: var(--secondary); color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.85rem; font-weight: 500; }
+.container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+.hero { background: linear-gradient(135deg, #4c0519 0%, #0f172a 100%); color: white; padding: 3rem 2rem; border-radius: 1rem; margin-bottom: 2.5rem; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+.hero h1 { margin: 0 0 0.5rem 0; font-size: 2.25rem; font-weight: 800; }
+.hero p { margin: 0; color: #94a3b8; font-size: 1.1rem; max-width: 800px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.kpi-card { background-color: var(--surface); border: 1px solid var(--border); padding: 1.5rem; border-radius: 0.75rem; border-left: 4px solid var(--secondary); box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05); }
+.kpi-val { font-size: 1.75rem; font-weight: 700; color: var(--primary); margin: 0.25rem 0; }
+.kpi-title { font-size: 0.875rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; }
+.section { background-color: var(--surface); border: 1px solid var(--border); padding: 2.25rem; border-radius: 0.75rem; margin-bottom: 2rem; box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.05); }
+.section-title { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 0; margin-bottom: 1.25rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+.charts-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 2rem; }
+.chart-container { background: white; padding: 1.5rem; border-radius: 0.5rem; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-brand">Nikhil Tandon | Data Analytics Portfolio</div>
+        <div><span class="badge">Tableau Public</span></div>
+    </div>
+    
+    <div class="container">
+        <div class="hero">
+            <h1>Industrial IoT Manufacturing Downtime Intelligence</h1>
+            <p>Developing interactive root-cause diagnostics to minimize operational availability leakage across plant assets.</p>
+        </div>
+
+        <div class="grid">
+            <div class="kpi-card" style="border-left-color: #e11d48;">
+                <div class="kpi-title">Total OEE Downtime Tracked</div>
+                <div class="kpi-val">1,030 Incidents</div>
+            </div>
+            <div class="kpi-card" style="border-left-color: #10b981;">
+                <div class="kpi-title">Asset Reliability Rating</div>
+                <div class="kpi-val">91.4% MTBF</div>
+            </div>
+            <div class="kpi-card" style="border-left-color: #2563eb;">
+                <div class="kpi-title">Root Cause Triggers</div>
+                <div class="kpi-val">Laser Components</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Interactive Asset Matrix Dashboard</div>
+            <p>Interactive diagnostics representing unhealth operational statuses generated from live factory telemetry.</p>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <canvas id="factoryChart" style="height: 300px;"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="deviceChart" style="height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">Key Insights & Recommendations</div>
+            <ul>
+                <li><strong>Daikibo Factory Seiko</strong> recorded the highest downtime (480 incidents), followed closely by Shenzhen (420 incidents).</li>
+                <li><strong>Laser Welder and Laser Cutter</strong> account for nearly 90% of all equipment downtime globally.</li>
+                <li><strong>Action:</strong> Prioritize predictive maintenance monitoring specifically for laser cutting equipment at the Seiko factory.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Factory Bar Chart
+        new Chart(document.getElementById('factoryChart'), {
+            type: 'bar',
+            data: {
+                labels: ['daikibo-factory-seiko', 'daikibo-shenzhen', 'daikibo-factory-meiyo', 'daikibo-berlin'],
+                datasets: [{
+                    label: 'Unhealthy Incidents',
+                    data: [480, 420, 110, 20],
+                    backgroundColor: ['#e11d48', '#3b82f6', '#3b82f6', '#3b82f6']
+                }]
+            },
+            options: { maintainAspectRatio: false, plugins: { title: { display: true, text: 'Downtime by Factory', font: {size: 16} } } }
+        });
+
+        // Device Type Bar Chart
+        new Chart(document.getElementById('deviceChart'), {
+            type: 'bar',
+            data: {
+                labels: ['LaserWelder', 'LaserCutter', 'HeavyDutyDrill', 'Furnace', 'CNC', 'ConveyorBelt', 'SpotWelder'],
+                datasets: [{
+                    label: 'Unhealthy Incidents',
+                    data: [480, 430, 70, 20, 10, 10, 10],
+                    backgroundColor: '#10b981'
+                }]
+            },
+            options: { maintainAspectRatio: false, plugins: { title: { display: true, text: 'Downtime by Device Type', font: {size: 16} } } }
+        });
+    </script>
+</body>
+</html>
